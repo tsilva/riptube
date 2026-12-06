@@ -77,17 +77,9 @@ jobs:
         uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
         with:
           enable-cache: true
-      - name: Build package
+      - name: Build and verify package artifacts
         if: github.event_name == 'workflow_dispatch' || steps.check-version.outputs.tag_exists == 'false'
-        run: uv build
-      - name: Store package artifacts
-        if: github.event_name == 'workflow_dispatch' || steps.check-version.outputs.tag_exists == 'false'
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: python-package-${{ github.sha }}
-          path: dist/
-          if-no-files-found: error
-          retention-days: 1
+        uses: tsilva/.github/.github/actions/python-release-artifacts@8d641bed8870649b574620247d080acac86c9208
 
   release:
     needs: [build]
