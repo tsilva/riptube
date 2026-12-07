@@ -79,7 +79,7 @@ jobs:
           enable-cache: true
       - name: Build and verify package artifacts
         if: github.event_name == 'workflow_dispatch' || steps.check-version.outputs.tag_exists == 'false'
-        uses: tsilva/.github/.github/actions/python-release-artifacts@8d641bed8870649b574620247d080acac86c9208
+        uses: tsilva/.github/.github/actions/python-release-artifacts@68c58730521d6e816c62926c3c0d77616f60cb70
 
   release:
     needs: [build]
@@ -90,7 +90,7 @@ jobs:
       contents: write
     steps:
       - name: Create GitHub release
-        uses: tsilva/.github/.github/actions/publish-github-package-release@0754b41e54f0b6cf7682de46e7d4d50ca3abe6c0
+        uses: tsilva/.github/.github/actions/publish-github-package-release@68c58730521d6e816c62926c3c0d77616f60cb70
         with:
           tag: ${{ needs.build.outputs.tag }}
 
