@@ -21,7 +21,7 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.11"
-      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
           enable-cache: true
       - name: Install dependencies
@@ -74,12 +74,12 @@ jobs:
           echo "tag_exists=${TAG_EXISTS}" >> "$GITHUB_OUTPUT"
       - name: Setup uv
         if: github.event_name == 'workflow_dispatch' || steps.check-version.outputs.tag_exists == 'false'
-        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
           enable-cache: true
       - name: Build and verify package artifacts
         if: github.event_name == 'workflow_dispatch' || steps.check-version.outputs.tag_exists == 'false'
-        uses: tsilva/.github/.github/actions/python-release-artifacts@8d641bed8870649b574620247d080acac86c9208
+        uses: tsilva/.github/.github/actions/python-release-artifacts@2317c4214dd7b572d669dd4bcdf747e919f5001d
 
   release:
     needs: [build]
@@ -90,7 +90,7 @@ jobs:
       contents: write
     steps:
       - name: Create GitHub release
-        uses: tsilva/.github/.github/actions/publish-github-package-release@0754b41e54f0b6cf7682de46e7d4d50ca3abe6c0
+        uses: tsilva/.github/.github/actions/publish-github-package-release@2317c4214dd7b572d669dd4bcdf747e919f5001d
         with:
           tag: ${{ needs.build.outputs.tag }}
 
