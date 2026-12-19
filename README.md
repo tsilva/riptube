@@ -6,6 +6,13 @@
   <!-- repo-tagline:end -->
 </p>
 
+<p align="center">
+  <a href="https://github.com/tsilva/riptube/actions/workflows/ci.yml?query=branch%3Amain"><img src="https://img.shields.io/github/actions/workflow/status/tsilva/riptube/ci.yml?branch=main&amp;label=CI" alt="CI workflow status on main" /></a>
+  <a href="https://pypi.org/project/riptube/"><img src="https://img.shields.io/pypi/v/riptube?label=PyPI" alt="Latest riptube version on PyPI" /></a>
+  <a href="https://github.com/tsilva/riptube/blob/main/pyproject.toml"><img src="https://img.shields.io/badge/Python-%E2%89%A53.10-blue" alt="Python 3.10 or newer" /></a>
+  <a href="https://github.com/tsilva/riptube/blob/main/LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue" alt="MIT license" /></a>
+</p>
+
 Riptube downloads YouTube videos and playlists with yt-dlp. It selects the best available media by default and can also extract MP3 audio.
 
 ## Download a video
