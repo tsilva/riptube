@@ -18,12 +18,10 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+      - uses: tsilva/.github/.github/actions/setup-python-uv@e71116ed5867caa6f424a642af8f25838f486767
         with:
           python-version: "3.11"
-      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
-        with:
-          enable-cache: true
+          enable-cache: "true"
       - name: Install dependencies
         run: uv sync --frozen --all-groups
       - name: Lint
@@ -69,14 +67,16 @@ jobs:
           else
             TAG_EXISTS=false
           fi
-          echo "version=${VERSION}" >> "$GITHUB_OUTPUT"
-          echo "tag=${TAG}" >> "$GITHUB_OUTPUT"
-          echo "tag_exists=${TAG_EXISTS}" >> "$GITHUB_OUTPUT"
-      - name: Setup uv
+          {
+            echo "version=${VERSION}"
+            echo "tag=${TAG}"
+            echo "tag_exists=${TAG_EXISTS}"
+          } >> "$GITHUB_OUTPUT"
+      - uses: tsilva/.github/.github/actions/setup-python-uv@e71116ed5867caa6f424a642af8f25838f486767
         if: github.event_name == 'workflow_dispatch' || steps.check-version.outputs.tag_exists == 'false'
-        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
         with:
-          enable-cache: true
+          uv-only: "true"
+          enable-cache: "true"
       - name: Build and verify package artifacts
         if: github.event_name == 'workflow_dispatch' || steps.check-version.outputs.tag_exists == 'false'
         uses: tsilva/.github/.github/actions/python-release-artifacts@8d641bed8870649b574620247d080acac86c9208
