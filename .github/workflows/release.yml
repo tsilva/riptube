@@ -18,7 +18,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: tsilva/.github/.github/actions/setup-python-uv@e71116ed5867caa6f424a642af8f25838f486767
+      - uses: tsilva/.github/.github/actions/setup-python-uv@76f0f5a41cc6ecb8dc37e4764c9b92b722a55502
         with:
           python-version: "3.11"
           enable-cache: "true"
@@ -72,14 +72,14 @@ jobs:
             echo "tag=${TAG}"
             echo "tag_exists=${TAG_EXISTS}"
           } >> "$GITHUB_OUTPUT"
-      - uses: tsilva/.github/.github/actions/setup-python-uv@e71116ed5867caa6f424a642af8f25838f486767
+      - uses: tsilva/.github/.github/actions/setup-python-uv@76f0f5a41cc6ecb8dc37e4764c9b92b722a55502
         if: github.event_name == 'workflow_dispatch' || steps.check-version.outputs.tag_exists == 'false'
         with:
           uv-only: "true"
           enable-cache: "true"
       - name: Build and verify package artifacts
         if: github.event_name == 'workflow_dispatch' || steps.check-version.outputs.tag_exists == 'false'
-        uses: tsilva/.github/.github/actions/python-release-artifacts@8d641bed8870649b574620247d080acac86c9208
+        uses: tsilva/.github/.github/actions/python-release-artifacts@76f0f5a41cc6ecb8dc37e4764c9b92b722a55502
 
   release:
     needs: [build]
@@ -90,7 +90,7 @@ jobs:
       contents: write
     steps:
       - name: Create GitHub release
-        uses: tsilva/.github/.github/actions/publish-github-package-release@0754b41e54f0b6cf7682de46e7d4d50ca3abe6c0
+        uses: tsilva/.github/.github/actions/publish-github-package-release@76f0f5a41cc6ecb8dc37e4764c9b92b722a55502
         with:
           tag: ${{ needs.build.outputs.tag }}
 
